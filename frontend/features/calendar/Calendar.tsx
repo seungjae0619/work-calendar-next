@@ -8,6 +8,7 @@ import CalendarHeader from "./components/CalendarHeader";
 import ShiftCalendar from "./components/ShiftCalendar";
 import useUserStore from "@/store/user";
 import { useShift } from "@/hooks/useShift";
+import { useShiftMonthRange } from "@/hooks/useShiftMonthRange";
 import { toCalendarEvents } from "@/utils/eventFilter";
 import { getMonthQueryRange } from "@/utils/dateHelpers";
 import { safeIsHoliday } from "@/utils/holidays";
@@ -72,6 +73,8 @@ export default function Calendar({ user, isLoading }: Props) {
     updateUser(user);
   }, [user, updateUser]);
 
+  const monthRange = useShiftMonthRange();
+
   const {
     prevDate,
     centerDate,
@@ -87,7 +90,7 @@ export default function Calendar({ user, isLoading }: Props) {
     navigateMonth,
     goToMonth,
     goToToday,
-  } = useMonthCarousel();
+  } = useMonthCarousel(monthRange);
 
   const displayYear = centerDate.getFullYear();
   const displayMonth = centerDate.getMonth() + 1;
@@ -115,6 +118,7 @@ export default function Calendar({ user, isLoading }: Props) {
         <CalendarHeader
           displayYear={displayYear}
           displayMonth={displayMonth}
+          monthRange={monthRange}
           navigateMonth={navigateMonth}
           onToday={goToToday}
           onSelectMonth={goToMonth}

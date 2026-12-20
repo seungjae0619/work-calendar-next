@@ -35,3 +35,23 @@ export async function updateShift(date: string, changedWorkType: string) {
   }
   return data;
 }
+
+async function getEdgeShiftDate(ascending: boolean) {
+  const { data, error } = await supabase
+    .from("shift")
+    .select("date")
+    .order("date", { ascending })
+    .limit(1)
+    .maybeSingle<{ date: string }>();
+
+  if (error) throw error;
+  return data?.date ?? null;
+}
+
+export async function getShiftDateRange() {
+  const [first, last] = await Promise.all([
+    getEdgeShiftDate(true),
+    getEdgeShiftDate(false),
+  ]);
+  return { first, last };
+}
