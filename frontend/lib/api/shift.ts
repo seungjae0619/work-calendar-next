@@ -14,6 +14,28 @@ export async function getShift(startDate: string, endDate: string) {
   return data ?? [];
 }
 
+export async function resetShifts(dates: string[]) {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  if (!session) {
+    throw new Error(LOGIN_REQUIRED_MESSAGE);
+  }
+
+  const { data, error } = await supabase
+    .from("shift")
+    .update({ changed_work_type: null })
+    .in("date", dates)
+    .select();
+
+  if (error) throw error;
+  if (!data || data.length === 0) {
+    throw new Error(UPDATE_FAILED_MESSAGE);
+  }
+  return data;
+}
+
 export async function updateShift(date: string, changedWorkType: string) {
   const {
     data: { session },

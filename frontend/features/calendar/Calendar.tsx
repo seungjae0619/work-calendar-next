@@ -5,14 +5,13 @@ import { useEffect } from "react";
 import { User } from "@supabase/supabase-js";
 import { useMonthCarousel } from "./hooks/useCalendarLogic";
 import CalendarHeader from "./components/CalendarHeader";
+import MonthSummary from "./components/MonthSummary";
 import ShiftCalendar from "./components/ShiftCalendar";
 import useUserStore from "@/store/user";
 import { useShift } from "@/hooks/useShift";
 import { useShiftMonthRange } from "@/hooks/useShiftMonthRange";
 import { toCalendarEvents } from "@/utils/eventFilter";
 import { getMonthQueryRange } from "@/utils/dateHelpers";
-import { safeIsHoliday } from "@/utils/holidays";
-import { CalendarEvent } from "./types/calendar";
 import { WORK_TYPES } from "./constants";
 
 interface Props {
@@ -52,20 +51,6 @@ const WorkTypeLegend = () => (
   </div>
 );
 
-const getTotalSubstituteHolidays = (calendarEvents: CalendarEvent[]) => {
-  let substituteHolidayCount = 0;
-
-  calendarEvents.forEach((item) => {
-    const date = new Date(item.start);
-
-    if (safeIsHoliday(date) || date.getDay() === 0 || date.getDay() === 6) {
-      substituteHolidayCount++;
-    }
-  });
-
-  return substituteHolidayCount;
-};
-
 export default function Calendar({ user, isLoading }: Props) {
   const { updateUser } = useUserStore();
 
@@ -98,22 +83,11 @@ export default function Calendar({ user, isLoading }: Props) {
 
   const shift = useShift(startDate, endDate);
   const calendarEvents = toCalendarEvents(shift, displayYear, displayMonth);
-  const totalSubstituteHolidays = getTotalSubstituteHolidays(calendarEvents);
 
   return (
     <div className="relative flex w-full flex-col gap-3">
       <Loading isLoading={isLoading} />
-      {user && (
-        <section className="flex items-center justify-between rounded-3xl bg-surface px-6 py-5 shadow-[var(--shadow-card)]">
-          <p className="text-[15px] font-medium text-sub">
-            {displayMonth}월 대체 휴무
-          </p>
-          <p className="text-[22px] font-bold text-primary">
-            {totalSubstituteHolidays}
-            <span className="ml-0.5 text-[17px] font-semibold">일</span>
-          </p>
-        </section>
-      )}
+      {user && <MonthSummary month={displayMonth} events={calendarEvents} />}
       <section className="rounded-3xl bg-surface px-2 pt-5 pb-3 shadow-[var(--shadow-card)] sm:px-4">
         <CalendarHeader
           displayYear={displayYear}
