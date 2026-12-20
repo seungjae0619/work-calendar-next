@@ -1,11 +1,13 @@
 import { ButtonHTMLAttributes, ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Direction } from "../types/calendar";
+import { MonthRange } from "../hooks/useCalendarLogic";
 import CalendarDatePicker from "./CalendarDatePicker";
 
 interface CalendarHeaderProps {
   displayYear: number;
   displayMonth: number;
+  monthRange: MonthRange;
   navigateMonth: (direction: Direction) => void;
   onToday: () => void;
   onSelectMonth: (year: number, month: number) => void;
@@ -30,6 +32,7 @@ const NavigateButton = ({ children, ...props }: NavigateButtonProps) => {
 export default function CalendarHeader({
   displayYear,
   displayMonth,
+  monthRange,
   navigateMonth,
   onToday,
   onSelectMonth,
@@ -39,6 +42,7 @@ export default function CalendarHeader({
       <CalendarDatePicker
         year={displayYear}
         month={displayMonth}
+        monthRange={monthRange}
         onSelect={onSelectMonth}
       />
       <div className="flex items-center gap-0.5">
