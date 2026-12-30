@@ -3,7 +3,6 @@
 import { motion, MotionValue, PanInfo } from "framer-motion";
 import { RefObject, useCallback, useState } from "react";
 import { LocaleInput } from "@fullcalendar/core/index.js";
-import useUserStore from "@/store/user";
 import MonthPanel from "./MonthPanel";
 import CalendarDialog from "@/features/dialog/Dialog";
 import { ShiftEvent } from "../types/calendar";
@@ -25,6 +24,7 @@ interface ShiftCalendarProps {
     info: PanInfo,
   ) => void;
   KoLocal: LocaleInput;
+  canEdit: boolean;
 }
 
 export default function ShiftCalendar({
@@ -40,11 +40,11 @@ export default function ShiftCalendar({
   isDragEnabled,
   onDragEnd,
   KoLocal,
+  canEdit,
 }: ShiftCalendarProps) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selected, setSelected] = useState("");
   const [selectedEvent, setSelectedEvent] = useState<ShiftEvent | undefined>();
-  const { user } = useUserStore();
   const [panelHeights, setPanelHeights] = useState<Record<number, number>>({});
 
   const handleHeightChange = useCallback((time: number, height: number) => {
@@ -56,7 +56,7 @@ export default function ShiftCalendar({
   const containerHeight = panelHeights[targetDate.getTime()];
 
   const handleEventClick = (shiftEvent: ShiftEvent) => {
-    if (!user) {
+    if (!canEdit) {
       alert("로그인이 필요합니다.");
       return;
     }

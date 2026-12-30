@@ -29,7 +29,7 @@ Next.js 16 App Router, React 19, TypeScript, Tailwind v4. Path alias `@/*` maps 
 **Auth / Supabase**
 - `middleware.ts` refreshes the Supabase session cookie on every request.
 - `app/page.tsx` is a server component: it reads the user with `authServerService` (`lib/supabase/server.ts`, cookie-based) and passes `user` down as a prop.
-- `features/calendar/Calendar.tsx` copies that prop into the Zustand `store/user.ts`, which client components read to gate editing.
+- `features/calendar/Calendar.tsx` passes `canEdit={!!user}` to `ShiftCalendar`, which gates editing. There is no client-side user store.
 - Client-side login and logout use the browser client singleton (`lib/supabase/client.ts`); after either, `router.refresh()` re-runs the server component to pick up the new user.
 
 **Data flow (shift table)**

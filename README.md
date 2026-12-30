@@ -18,7 +18,6 @@
 - [Framer Motion](https://motion.dev/) — 월 스와이프/드래그 애니메이션
 - [Supabase](https://supabase.com/) — 인증 및 데이터 저장
 - [TanStack Query](https://tanstack.com/query) — 서버 상태 관리
-- [Zustand](https://zustand-demo.pmnd.rs/) — 클라이언트 상태 관리
 - Tailwind CSS v4 + Radix UI (토스 스타일 디자인, Pretendard 폰트)
 - [@hyunbinseo/holidays-kr](https://github.com/hyunbinseo/holidays-kr) — 한국 공휴일 데이터 (2018–2027)
 - [Playwright](https://playwright.dev/) — E2E 테스트
@@ -42,7 +41,6 @@
     │   ├── api/shift.ts      # shift 테이블 조회·수정
     │   └── supabase/         # 브라우저/서버 클라이언트, 인증 서비스
     ├── providers/            # React Query, 테마 Provider
-    ├── store/                # Zustand 사용자 스토어
     ├── utils/                # 날짜 범위, 이벤트 변환, 공휴일 래퍼
     ├── types/                # shift 행 타입
     ├── style/                # 전역 CSS 토큰(라이트/다크), FullCalendar 오버라이드

@@ -1,13 +1,11 @@
 "use client";
 
 import KoLocal from "@fullcalendar/core/locales/ko";
-import { useEffect } from "react";
 import { User } from "@supabase/supabase-js";
 import { useMonthCarousel } from "./hooks/useCalendarLogic";
 import CalendarHeader from "./components/CalendarHeader";
 import MonthSummary from "./components/MonthSummary";
 import ShiftCalendar from "./components/ShiftCalendar";
-import useUserStore from "@/store/user";
 import { useShift } from "@/hooks/useShift";
 import { useShiftMonthRange } from "@/hooks/useShiftMonthRange";
 import { toCalendarEvents } from "@/utils/eventFilter";
@@ -52,12 +50,6 @@ const WorkTypeLegend = () => (
 );
 
 export default function Calendar({ user, isLoading }: Props) {
-  const { updateUser } = useUserStore();
-
-  useEffect(() => {
-    updateUser(user);
-  }, [user, updateUser]);
-
   const monthRange = useShiftMonthRange();
 
   const {
@@ -110,6 +102,7 @@ export default function Calendar({ user, isLoading }: Props) {
           isDragEnabled={isDragEnabled}
           onDragEnd={handleDragEnd}
           KoLocal={KoLocal}
+          canEdit={!!user}
         />
       </section>
       <WorkTypeLegend />
